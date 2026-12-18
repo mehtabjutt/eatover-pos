@@ -1,9 +1,6 @@
 ﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
 import api from '../api';
-import KOTReceipt from '../components/KOTReceipt';
-import BillReceipt from '../components/BillReceipt';
 import BillModal from '../components/BillModal';
-import ReceiptPortal from '../components/ReceiptPortal';
 import './Takeaway.css';
 
 // â”€â”€â”€ Category icons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -84,8 +81,6 @@ export default function Takeaway({ showToast }) {
   const [lastOrder, setLastOrder]     = useState(null);
   const [printType, setPrintType]     = useState(null);
   const [showBill, setShowBill]       = useState(false);
-  const kotRef  = useRef(null);
-  const billRef = useRef(null);
 
   useEffect(() => { loadData(); }, []);
 

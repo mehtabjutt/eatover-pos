@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import api from '../api';
-import { usePrint } from '../hooks/usePrint';
 import KOTReceipt from '../components/KOTReceipt';
 import BillReceipt from '../components/BillReceipt';
+import BillModal from '../components/BillModal';
 import ReceiptPortal from '../components/ReceiptPortal';
 import './Takeaway.css';
 
@@ -84,6 +84,7 @@ export default function Takeaway({ showToast }) {
   const [cart, setCart]               = useState([]);
   const [lastOrder, setLastOrder]     = useState(null);
   const [printType, setPrintType]     = useState(null);
+  const [showBill, setShowBill]       = useState(false);
   const kotRef  = useRef(null);
   const billRef = useRef(null);
 
@@ -119,8 +120,6 @@ export default function Takeaway({ showToast }) {
   const totalItems = cart.reduce((s, c) => s + c.quantity, 0);
   const subtotal   = cart.reduce((s, c) => s + c.price * c.quantity, 0);
 
-  const triggerPrint = usePrint();
-
   const handleGenerate = useCallback(async (type) => {
     if (cart.length === 0) { showToast('Add items to cart first', 'error'); return; }
     const result = await api.createOrder({ type: 'takeaway', items: cart, subtotal, total: subtotal });
@@ -128,11 +127,10 @@ export default function Takeaway({ showToast }) {
     const order = { type: 'takeaway', items: cart, subtotal, total: subtotal, order_number: result.order_number };
     setLastOrder(order);
     setPrintType(type);
-    // Wait for React to render the receipt into the portal, then print
-    setTimeout(() => { triggerPrint(); }, 250);
-    showToast(type === 'kot' ? '🖨️ KOT sent to printer' : '🧾 Bill generated!');
+    setShowBill(true);
+    showToast(type === 'kot' ? '🖨️ KOT ready' : '🧾 Bill ready!');
     if (type === 'bill') setCart([]);
-  }, [cart, subtotal, triggerPrint, showToast]);
+  }, [cart, subtotal, showToast]);
 
   const cartItemCount = (id) => cart.find(c => c.id === id)?.quantity || 0;
 
@@ -293,14 +291,13 @@ export default function Takeaway({ showToast }) {
         </div>
       </div>
 
-      {/* Receipt portal — renders outside #root for clean window.print() */}
-      {lastOrder && (
-        <ReceiptPortal>
-          {printType === 'kot'
-            ? <KOTReceipt  order={lastOrder} orderNumber={lastOrder.order_number} />
-            : <BillReceipt order={lastOrder} orderNumber={lastOrder.order_number} />
-          }
-        </ReceiptPortal>
+      {/* Bill/KOT modal — shows receipt preview with Print button */}
+      {showBill && lastOrder && (
+        <BillModal
+          order={lastOrder}
+          type={printType}
+          onClose={() => setShowBill(false)}
+        />
       )}
     </div>
   );

@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import api from '../api';
-import { usePrint } from '../hooks/usePrint';
 import KOTReceipt from '../components/KOTReceipt';
 import BillReceipt from '../components/BillReceipt';
+import BillModal from '../components/BillModal';
 import ReceiptPortal from '../components/ReceiptPortal';
 import './Delivery.css';
 
@@ -78,6 +78,7 @@ export default function Delivery({ showToast }) {
   const [looking, setLooking]         = useState(false);
   const [lastOrder, setLastOrder]     = useState(null);
   const [printType, setPrintType]     = useState(null);
+  const [showBill, setShowBill]       = useState(false);
   const kotRef  = useRef(null);
   const billRef = useRef(null);
 
@@ -126,10 +127,8 @@ export default function Delivery({ showToast }) {
   const deliveryCharges = parseFloat(customer.delivery_charges) || 0;
   const total           = subtotal + deliveryCharges;
 
-  const triggerPrint = usePrint();
-
   const handleGenerate = useCallback(async (type) => {
-    if (cart.length === 0)               { showToast('Add items to cart first', 'error'); return; }
+    if (cart.length === 0)                 { showToast('Add items to cart first', 'error'); return; }
     if (type === 'bill' && !customer.name) { showToast('Enter customer name for bill', 'error'); return; }
     const orderData = {
       type: 'delivery', items: cart,
@@ -143,10 +142,10 @@ export default function Delivery({ showToast }) {
     if (!result.success) { showToast('Failed to save order', 'error'); return; }
     setLastOrder({ ...orderData, order_number: result.order_number });
     setPrintType(type);
-    setTimeout(() => { triggerPrint(); }, 250);
-    showToast(type === 'kot' ? '🖨️ KOT sent to printer' : '🧾 Delivery bill generated!');
+    setShowBill(true);
+    showToast(type === 'kot' ? '🖨️ KOT ready' : '🧾 Delivery bill ready!');
     if (type === 'bill') { setCart([]); setCustomer(empty); }
-  }, [cart, customer, deliveryCharges, subtotal, total, triggerPrint, showToast]);
+  }, [cart, customer, deliveryCharges, subtotal, total, showToast]);
 
   const cartCount = (id) => cart.find(c => c.id === id)?.quantity || 0;
 
@@ -364,14 +363,13 @@ export default function Delivery({ showToast }) {
         </div>
       </div>
 
-      {/* Receipt portal */}
-      {lastOrder && (
-        <ReceiptPortal>
-          {printType === 'kot'
-            ? <KOTReceipt  order={lastOrder} orderNumber={lastOrder.order_number} />
-            : <BillReceipt order={lastOrder} orderNumber={lastOrder.order_number} />
-          }
-        </ReceiptPortal>
+      {/* Bill/KOT modal */}
+      {showBill && lastOrder && (
+        <BillModal
+          order={lastOrder}
+          type={printType}
+          onClose={() => setShowBill(false)}
+        />
       )}
     </div>
   );

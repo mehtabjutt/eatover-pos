@@ -1,0 +1,5 @@
+﻿[phases.build]
+cmds = ["npm install --ignore-scripts", "CI=false npx react-scripts build"]
+
+[start]
+cmd = "node server.js"

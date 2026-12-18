@@ -1,7 +1,7 @@
 node_modules/
-build/
 dist/
 .env.local
 .env.production
 *.db.json
 eatover.db.json
+# build/ is committed for Railway deployment

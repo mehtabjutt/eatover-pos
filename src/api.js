@@ -7,7 +7,7 @@
 
 import { queueOrder, syncPendingOrders, getPendingCount } from './offlineQueue';
 
-const BASE = '/RestuarantBilling/apis';
+const BASE = process.env.REACT_APP_API_BASE || '/RestuarantBilling/apis';
 
 // POS service-account credentials.
 // In production: move to env variable or backend-issued token.

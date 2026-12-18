@@ -1,13 +1,16 @@
 {
   "name": "eat-over-pos",
-  "version": "1.0.0",
-  "description": "EAT OVER Restaurant POS System",
+  "version": "2.0.0",
+  "description": "EatOver Cafe POS System",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
   "main": "electron/main.js",
   "scripts": {
-    "start": "concurrently \"cross-env BROWSER=none npm run react-start\" \"wait-on http://localhost:3000 && electron .\"",
+    "start": "serve -s build",
     "react-start": "react-scripts start",
     "build": "react-scripts build",
-    "serve": "serve -s build",
     "electron": "electron .",
     "dist": "npm run build && electron-builder"
   },

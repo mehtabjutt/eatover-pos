@@ -1,22 +1,22 @@
-﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import api from '../api';
 import BillModal from '../components/BillModal';
 import './Takeaway.css';
 
-// â”€â”€â”€ Category icons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Category icons ────────────────────────────────────────────────
 const CAT_ICONS = {
-  'All':            { icon: 'ðŸ½ï¸', label: 'All' },
-  'Burgers':        { icon: 'ðŸ”', label: 'Burgers' },
-  'Shawarma':       { icon: 'ðŸŒ¯', label: 'Shawarma' },
-  'Wraps':          { icon: 'ðŸŒ®', label: 'Wraps' },
-  'Sandwiches':     { icon: 'ðŸ¥ª', label: 'Sandwiches' },
-  'French Fries':   { icon: 'ðŸŸ', label: 'Fries' },
-  'Crispy Chicken': { icon: 'ðŸ—', label: 'Chicken' },
-  'Cold Drinks':    { icon: 'ðŸ¥¤', label: 'Drinks' },
-  'Deals':          { icon: 'ðŸŽ', label: 'Deals' },
+  'All':            { icon: '🍽️', label: 'All' },
+  'Burgers':        { icon: '🍔', label: 'Burgers' },
+  'Shawarma':       { icon: '🌯', label: 'Shawarma' },
+  'Wraps':          { icon: '🌮', label: 'Wraps' },
+  'Sandwiches':     { icon: '🥪', label: 'Sandwiches' },
+  'French Fries':   { icon: '🍟', label: 'Fries' },
+  'Crispy Chicken': { icon: '🍗', label: 'Chicken' },
+  'Cold Drinks':    { icon: '🥤', label: 'Drinks' },
+  'Deals':          { icon: '🎁', label: 'Deals' },
 };
 
-// â”€â”€â”€ High-quality Unsplash food images per item name â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── High-quality Unsplash food images per item name ──────────────
 const ITEM_IMAGES = {
   // Burgers
   'Zinger Burger':         'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80',
@@ -122,7 +122,7 @@ export default function Takeaway({ showToast }) {
     setLastOrder(order);
     setPrintType(type);
     setShowBill(true);
-    showToast(type === 'kot' ? 'ðŸ–¨ï¸ KOT ready' : 'ðŸ§¾ Bill ready!');
+    showToast(type === 'kot' ? '🖨️ KOT ready' : '🧾 Bill ready!');
     if (type === 'bill') setCart([]);
   }, [cart, subtotal, showToast]);
 
@@ -131,11 +131,11 @@ export default function Takeaway({ showToast }) {
   return (
     <div className="tw-page">
 
-      {/* â”€â”€ Top Header â”€â”€ */}
+      {/* ── Top Header ── */}
       <div className="tw-header no-print">
         <div className="tw-header-left">
           <div className="tw-brand">
-            <span className="tw-brand-icon">ðŸ”</span>
+            <span className="tw-brand-icon">🍔</span>
             <div>
               <div className="tw-brand-name">EatOver Cafe</div>
               <div className="tw-brand-sub">Takeaway Menu</div>
@@ -144,28 +144,28 @@ export default function Takeaway({ showToast }) {
         </div>
         <div className="tw-header-center">
           <div className="tw-search">
-            <span>ðŸ”</span>
+            <span>🔍</span>
             <input
               placeholder="Search for dishes..."
               value={search}
               onChange={e => setSearch(e.target.value)}
             />
-            {search && <button onClick={() => setSearch('')}>âœ•</button>}
+            {search && <button onClick={() => setSearch('')}>✕</button>}
           </div>
         </div>
         <div className="tw-header-right">
           <div className="tw-cart-pill">
-            <span>ðŸ›’</span>
+            <span>🛒</span>
             <span>Order</span>
             {totalItems > 0 && <span className="tw-cart-pill-count">{totalItems}</span>}
           </div>
         </div>
       </div>
 
-      {/* â”€â”€ Category Tabs â”€â”€ */}
+      {/* ── Category Tabs ── */}
       <div className="tw-cats no-print">
         {[{ name: 'All' }, ...categories].map(c => {
-          const info = CAT_ICONS[c.name] || { icon: 'ðŸ½ï¸', label: c.name };
+          const info = CAT_ICONS[c.name] || { icon: '🍽️', label: c.name };
           return (
             <button
               key={c.name}
@@ -180,7 +180,7 @@ export default function Takeaway({ showToast }) {
       </div>
 
       <div className="tw-body">
-        {/* â”€â”€ Menu Grid â”€â”€ */}
+        {/* ── Menu Grid ── */}
         <div className="tw-menu no-print">
           <div className="tw-menu-heading">
             <div className="tw-menu-heading-bar" />
@@ -192,7 +192,7 @@ export default function Takeaway({ showToast }) {
 
           {filtered.length === 0 ? (
             <div className="tw-empty">
-              <span>ðŸ½ï¸</span>
+              <span>🍽️</span>
               <span>No items found</span>
             </div>
           ) : (
@@ -221,7 +221,7 @@ export default function Takeaway({ showToast }) {
                         className="tw-add-btn"
                         onClick={() => addToCart(item)}
                       >
-                        <span className="tw-add-btn-icon">ðŸ›’</span>
+                        <span className="tw-add-btn-icon">🛒</span>
                         Add to Basket
                       </button>
                     </div>
@@ -232,7 +232,7 @@ export default function Takeaway({ showToast }) {
           )}
         </div>
 
-        {/* â”€â”€ Cart Panel â”€â”€ */}
+        {/* ── Cart Panel ── */}
         <div className="tw-cart no-print">
           <div className="tw-cart-head">
             <h3>Your Order</h3>
@@ -244,7 +244,7 @@ export default function Takeaway({ showToast }) {
           <div className="tw-cart-items">
             {cart.length === 0 ? (
               <div className="tw-cart-empty">
-                <span>ðŸ›’</span>
+                <span>🛒</span>
                 <span>Your basket is empty</span>
                 <span>Add items from the menu</span>
               </div>
@@ -259,7 +259,7 @@ export default function Takeaway({ showToast }) {
                     <div className="tw-cart-row-price">Rs. {item.price * item.quantity}</div>
                   </div>
                   <div className="tw-qty-ctrl">
-                    <button onClick={() => updateQty(item.id, -1)}>âˆ’</button>
+                    <button onClick={() => updateQty(item.id, -1)}>−</button>
                     <span>{item.quantity}</span>
                     <button onClick={() => updateQty(item.id,  1)}>+</button>
                   </div>
@@ -275,17 +275,17 @@ export default function Takeaway({ showToast }) {
                 <span>Rs. {subtotal}</span>
               </div>
               <button className="tw-kot-btn" onClick={() => handleGenerate('kot')}>
-                ðŸ–¨ï¸ Print KOT
+                🖨️ Print KOT
               </button>
               <button className="tw-bill-btn" onClick={() => handleGenerate('bill')}>
-                ðŸ§¾ Generate Bill
+                🧾 Generate Bill
               </button>
             </div>
           )}
         </div>
       </div>
 
-      {/* Bill/KOT modal â€” shows receipt preview with Print button */}
+      {/* Bill/KOT modal — shows receipt preview with Print button */}
       {showBill && lastOrder && (
         <BillModal
           order={lastOrder}

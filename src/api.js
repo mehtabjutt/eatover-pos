@@ -97,6 +97,7 @@ const seedCategories = [
   { id: 6, name: 'Crispy Chicken' },
   { id: 7, name: 'Cold Drinks' },
   { id: 8, name: 'Deals' },
+  { id: 9, name: 'Extras' },
 ];
 
 const seedItems = [
@@ -141,6 +142,26 @@ const seedItems = [
   { id: 26, name: 'Blue Berry',                 price: 120, category_id: 7, available: 1, emoji: '🫐' },
   { id: 27, name: 'Strawberry Mojito',          price: 120, category_id: 7, available: 1, emoji: '🍓' },
   { id: 28, name: 'Blue Lagoon',                price: 120, category_id: 7, available: 1, emoji: '💙' },
+
+  // ── Deals ─────────────────────────────────────────────────
+  // Burger + Fries + Drink combos — common cafe deal structure
+  { id: 29, name: 'Deal 1 – Zinger Burger + Fries + Drink',          price: 499, category_id: 8, available: 1, emoji: '🎁' },
+  { id: 30, name: 'Deal 2 – Special Zinger + Fries + Drink',         price: 599, category_id: 8, available: 1, emoji: '🎁' },
+  { id: 31, name: 'Deal 3 – Mighty Burger + Loaded Fries + Drink',   price: 749, category_id: 8, available: 1, emoji: '🎁' },
+  { id: 32, name: 'Deal 4 – Zinger Wrap + Fries + Drink',            price: 549, category_id: 8, available: 1, emoji: '🎁' },
+  { id: 33, name: 'Deal 5 – 2x Zinger Burger + 2x Drinks',          price: 849, category_id: 8, available: 1, emoji: '🎁' },
+  { id: 34, name: 'Deal 6 – Family (4 Zinger Burgers + 4 Drinks)',   price: 1499, category_id: 8, available: 1, emoji: '🎁' },
+  { id: 35, name: 'Deal 7 – Shawarma + Fries + Drink',               price: 379, category_id: 8, available: 1, emoji: '🎁' },
+  { id: 36, name: 'Deal 8 – Nuggets 5-Pcs + Fries + Drink',          price: 449, category_id: 8, available: 1, emoji: '🎁' },
+
+  // ── Extras ───────────────────────────────────────────────
+  // Add-ons commonly sold in fast-food cafes
+  { id: 37, name: 'Cheese Slice (Add-on)',       price: 50,  category_id: 9, available: 1, emoji: '🧀' },
+  { id: 38, name: 'Extra Sauce',                 price: 30,  category_id: 9, available: 1, emoji: '🫙' },
+  { id: 39, name: 'Mineral Water (500ml)',       price: 60,  category_id: 9, available: 1, emoji: '💧' },
+  { id: 40, name: 'Tea / Chai',                  price: 60,  category_id: 9, available: 1, emoji: '☕' },
+  { id: 41, name: 'Garlic Bread',                price: 120, category_id: 9, available: 1, emoji: '🫓' },
+  { id: 42, name: 'Coleslaw (Side)',             price: 80,  category_id: 9, available: 1, emoji: '🥗' },
 ];
 const store = {
   categories: seedCategories.map(c => ({ ...c, created_at: new Date().toISOString() })),

@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
 import api from '../api';
 import KOTReceipt from '../components/KOTReceipt';
 import BillReceipt from '../components/BillReceipt';
@@ -8,15 +7,15 @@ import ReceiptPortal from '../components/ReceiptPortal';
 import './Delivery.css';
 
 const CAT_ICONS = {
-  'All':            { icon: '🍽️', label: 'All' },
-  'Burgers':        { icon: '🍔', label: 'Burgers' },
-  'Shawarma':       { icon: '🌯', label: 'Shawarma' },
-  'Wraps':          { icon: '🌮', label: 'Wraps' },
-  'Sandwiches':     { icon: '🥪', label: 'Sandwiches' },
-  'French Fries':   { icon: '🍟', label: 'Fries' },
-  'Crispy Chicken': { icon: '🍗', label: 'Chicken' },
-  'Cold Drinks':    { icon: '🥤', label: 'Drinks' },
-  'Deals':          { icon: '🎁', label: 'Deals' },
+  'All':            { icon: 'ðŸ½ï¸', label: 'All' },
+  'Burgers':        { icon: 'ðŸ”', label: 'Burgers' },
+  'Shawarma':       { icon: 'ðŸŒ¯', label: 'Shawarma' },
+  'Wraps':          { icon: 'ðŸŒ®', label: 'Wraps' },
+  'Sandwiches':     { icon: 'ðŸ¥ª', label: 'Sandwiches' },
+  'French Fries':   { icon: 'ðŸŸ', label: 'Fries' },
+  'Crispy Chicken': { icon: 'ðŸ—', label: 'Chicken' },
+  'Cold Drinks':    { icon: 'ðŸ¥¤', label: 'Drinks' },
+  'Deals':          { icon: 'ðŸŽ', label: 'Deals' },
 };
 
 const ITEM_IMAGES = {
@@ -143,7 +142,7 @@ export default function Delivery({ showToast }) {
     setLastOrder({ ...orderData, order_number: result.order_number });
     setPrintType(type);
     setShowBill(true);
-    showToast(type === 'kot' ? '🖨️ KOT ready' : '🧾 Delivery bill ready!');
+    showToast(type === 'kot' ? 'ðŸ–¨ï¸ KOT ready' : 'ðŸ§¾ Delivery bill ready!');
     if (type === 'bill') { setCart([]); setCustomer(empty); }
   }, [cart, customer, deliveryCharges, subtotal, total, showToast]);
 
@@ -152,35 +151,35 @@ export default function Delivery({ showToast }) {
   return (
     <div className="dv-page">
 
-      {/* ── Header ── */}
+      {/* â”€â”€ Header â”€â”€ */}
       <div className="dv-header no-print">
         <div className="dv-brand">
-          <span className="dv-brand-icon">🛵</span>
+          <span className="dv-brand-icon">ðŸ›µ</span>
           <div>
             <div className="dv-brand-name">EatOver Cafe</div>
             <div className="dv-brand-sub">Online Delivery</div>
           </div>
         </div>
         <div className="dv-search">
-          <span>🔍</span>
+          <span>ðŸ”</span>
           <input
             placeholder="Search for dishes..."
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
-          {search && <button onClick={() => setSearch('')}>✕</button>}
+          {search && <button onClick={() => setSearch('')}>âœ•</button>}
         </div>
         <div className="dv-cart-pill">
-          <span>🛒</span>
+          <span>ðŸ›’</span>
           <span>Order</span>
           {totalItems > 0 && <span className="dv-cart-pill-count">{totalItems}</span>}
         </div>
       </div>
 
-      {/* ── Customer Details Bar ── */}
+      {/* â”€â”€ Customer Details Bar â”€â”€ */}
       <div className="dv-customer-bar no-print">
         <div className="dv-customer-title">
-          <span className="dv-customer-icon">👤</span>
+          <span className="dv-customer-icon">ðŸ‘¤</span>
           <span>Customer Details</span>
         </div>
         <div className="dv-customer-fields">
@@ -192,7 +191,7 @@ export default function Delivery({ showToast }) {
               onChange={e => setCustomer(p => ({ ...p, phone: e.target.value }))}
               onBlur={lookupCustomer}
             />
-            {looking && <span className="dv-looking">Looking up…</span>}
+            {looking && <span className="dv-looking">Looking upâ€¦</span>}
           </div>
           <div className="dv-field">
             <label>Name</label>
@@ -222,10 +221,10 @@ export default function Delivery({ showToast }) {
         </div>
       </div>
 
-      {/* ── Category Tabs ── */}
+      {/* â”€â”€ Category Tabs â”€â”€ */}
       <div className="dv-cats no-print">
         {[{ name: 'All' }, ...categories].map(c => {
-          const info = CAT_ICONS[c.name] || { icon: '🍽️', label: c.name };
+          const info = CAT_ICONS[c.name] || { icon: 'ðŸ½ï¸', label: c.name };
           return (
             <button
               key={c.name}
@@ -239,7 +238,7 @@ export default function Delivery({ showToast }) {
         })}
       </div>
 
-      {/* ── Body ── */}
+      {/* â”€â”€ Body â”€â”€ */}
       <div className="dv-body">
         {/* Menu */}
         <div className="dv-menu no-print">
@@ -252,7 +251,7 @@ export default function Delivery({ showToast }) {
           </div>
 
           {filtered.length === 0 ? (
-            <div className="dv-empty"><span>🍽️</span><span>No items found</span></div>
+            <div className="dv-empty"><span>ðŸ½ï¸</span><span>No items found</span></div>
           ) : (
             <div className="dv-grid">
               {filtered.map(item => {
@@ -272,7 +271,7 @@ export default function Delivery({ showToast }) {
                       <div className="dv-card-name">{item.name}</div>
                       <div className="dv-card-price">Rs. {item.price}</div>
                       <button className="dv-add-btn" onClick={() => addToCart(item)}>
-                        <span>🛒</span> Add to Basket
+                        <span>ðŸ›’</span> Add to Basket
                       </button>
                     </div>
                   </div>
@@ -295,16 +294,16 @@ export default function Delivery({ showToast }) {
           {customer.name && (
             <div className="dv-cart-customer">
               <div className="dv-cart-customer-row">
-                <span>👤</span><span>{customer.name}</span>
+                <span>ðŸ‘¤</span><span>{customer.name}</span>
               </div>
               {customer.phone && (
                 <div className="dv-cart-customer-row">
-                  <span>📞</span><span>{customer.phone}</span>
+                  <span>ðŸ“ž</span><span>{customer.phone}</span>
                 </div>
               )}
               {customer.address && (
                 <div className="dv-cart-customer-row">
-                  <span>📍</span><span>{customer.address}</span>
+                  <span>ðŸ“</span><span>{customer.address}</span>
                 </div>
               )}
             </div>
@@ -313,7 +312,7 @@ export default function Delivery({ showToast }) {
           <div className="dv-cart-items">
             {cart.length === 0 ? (
               <div className="dv-cart-empty">
-                <span>🛵</span>
+                <span>ðŸ›µ</span>
                 <span>Basket is empty</span>
                 <span>Add items from the menu</span>
               </div>
@@ -328,7 +327,7 @@ export default function Delivery({ showToast }) {
                     <div className="dv-cart-row-price">Rs. {item.price * item.quantity}</div>
                   </div>
                   <div className="dv-qty-ctrl">
-                    <button onClick={() => updateQty(item.id, -1)}>−</button>
+                    <button onClick={() => updateQty(item.id, -1)}>âˆ’</button>
                     <span>{item.quantity}</span>
                     <button onClick={() => updateQty(item.id,  1)}>+</button>
                   </div>
@@ -353,10 +352,10 @@ export default function Delivery({ showToast }) {
                 </div>
               </div>
               <button className="dv-kot-btn" onClick={() => handleGenerate('kot')}>
-                🖨️ Print KOT
+                ðŸ–¨ï¸ Print KOT
               </button>
               <button className="dv-bill-btn" onClick={() => handleGenerate('bill')}>
-                🛵 Generate Delivery Bill
+                ðŸ›µ Generate Delivery Bill
               </button>
             </div>
           )}

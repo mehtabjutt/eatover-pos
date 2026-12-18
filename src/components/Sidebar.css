@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ── Sidebar ─────────────────────────────────────────────────────── */
+.sidebar {
+  width: 220px;
+  background: #0D3D4A;   /* dark teal from EatOver Cafe logo */
+  display: flex; flex-direction: column;
+  flex-shrink: 0;
+  font-family: 'Poppins', sans-serif;
+  transition: transform 0.25s ease;
+  z-index: 200;
+}
+
+/* Mobile close button — hidden on desktop */
+.sidebar-close-btn {
+  display: none;
+  position: absolute; top: 12px; right: 12px;
+  width: 30px; height: 30px; border-radius: 8px;
+  background: rgba(255,255,255,0.1); border: none;
+  color: #fff; font-size: 14px; cursor: pointer;
+  align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.sidebar-close-btn:hover { background: rgba(255,255,255,0.2); }
+
+/* ── Logo ────────────────────────────────────────────────────────── */
+.sidebar-logo {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+}
+.logo-wrap { display: flex; align-items: center; gap: 2px; line-height: 1; }
+.logo-eat  {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
+  color: #F5EFE6;   /* cream – matches logo */
+}
+.logo-cup  {
+  font-size: 20px; line-height: 1;
+  margin: 0 1px;
+  /* coffee cup colour via filter not needed — emoji handles it */
+}
+.logo-ver  {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
+  color: #F5EFE6;
+}
+.logo-cafe {
+  display: block;
+  font-size: 9px; font-weight: 700; letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #C85A2D;   /* rust orange */
+  margin-top: 4px;
+  text-align: center;
+}
+.logo-sub  {
+  font-size: 9.5px; font-weight: 500; color: rgba(245,239,230,0.3);
+  letter-spacing: 1.5px; text-transform: uppercase; margin-top: 3px;
+  display: none; /* replaced by logo-cafe */
+}
+
+/* ── Nav ─────────────────────────────────────────────────────────── */
+.sidebar-nav {
+  flex: 1; padding: 12px 10px;
+  display: flex; flex-direction: column; gap: 2px;
+  overflow-y: auto;
+}
+.sidebar-nav::-webkit-scrollbar { display: none; }
+
+.nav-section-label {
+  font-size: 9px; font-weight: 700; color: rgba(245,239,230,0.25);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 10px 10px 4px; margin-top: 4px;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 12px; border-radius: 10px;
+  border: none; background: transparent;
+  color: rgba(245,239,230,0.55); font-size: 13px; font-weight: 500;
+  text-align: left; width: 100%; cursor: pointer;
+  font-family: inherit; transition: all 0.15s ease;
+  min-height: 44px;
+}
+.nav-item:hover { background: rgba(245,239,230,0.07); color: #F5EFE6; }
+.nav-item.active { background: rgba(200,90,45,0.2); color: #E8784A; font-weight: 700; }
+.nav-item.active .nav-icon { background: rgba(200,90,45,0.25); }
+.nav-item:hover .nav-icon  { background: rgba(245,239,230,0.08); }
+
+.nav-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+  background: rgba(245,239,230,0.06);
+  transition: background 0.15s;
+}
+.nav-label { flex: 1; }
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+.sidebar-footer {
+  padding: 12px 14px 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.printer-status {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px; border-radius: 10px;
+  background: rgba(245,239,230,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.printer-dot  { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.printer-label { font-size: 12px; font-weight: 500; font-family: inherit; }
+.printer-status.connected .printer-dot {
+  background: #22c55e; box-shadow: 0 0 0 2px rgba(34,197,94,0.2);
+  animation: sidebarPulse 2s infinite;
+}
+.printer-status.connected .printer-label { color: #22c55e; }
+.printer-status.disconnected .printer-dot  { background: rgba(245,239,230,0.2); }
+.printer-status.disconnected .printer-label { color: rgba(245,239,230,0.3); }
+
+.sidebar-time-clock { font-size: 14px; font-weight: 600; color: rgba(245,239,230,0.35); font-variant-numeric: tabular-nums; }
+.sidebar-time-date  { font-size: 10px; color: rgba(245,239,230,0.2); }
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  /* Sidebar becomes a fixed overlay drawer on tablet/mobile */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.3);
+  }
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+  .sidebar-close-btn {
+    display: flex;
+  }
+  .sidebar-logo {
+    padding-right: 44px; /* make room for close button */
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Sidebar is always visible on desktop — override any transform */
+  .sidebar {
+    position: relative;
+    transform: none !important;
+  }
+  .sidebar-close-btn { display: none !important; }
+}

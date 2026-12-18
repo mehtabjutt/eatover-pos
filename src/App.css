@@ -1,0 +1,100 @@
+/* ── App Shell ─────────────────────────────────────────────────── */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #F7F7F7;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ── Sidebar overlay (mobile) ───────────────────────────────────── */
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 199;
+  backdrop-filter: blur(2px);
+  animation: overlayIn 0.2s ease;
+}
+@keyframes overlayIn { from { opacity: 0 } to { opacity: 1 } }
+
+/* ── Mobile top bar (hidden on desktop) ─────────────────────────── */
+.mobile-topbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #EBEBEB;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  position: sticky; top: 0; z-index: 50;
+}
+
+.hamburger-btn {
+  width: 40px; height: 40px;
+  background: none; border: none;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px;
+  cursor: pointer; padding: 6px; border-radius: 8px;
+  transition: background 0.15s;
+}
+.hamburger-btn:hover { background: #F7F7F7; }
+.hamburger-btn span {
+  display: block; width: 20px; height: 2px;
+  background: #171717; border-radius: 99px;
+  transition: all 0.2s;
+}
+
+.mobile-brand {
+  font-family: 'Poppins', sans-serif;
+  font-size: 17px; font-weight: 800; letter-spacing: -0.5px;
+  display: flex; align-items: center;
+}
+.mobile-brand-eat  { color: #0D3D4A; }
+.mobile-brand-cup  { font-size: 15px; margin: 0 1px; }
+.mobile-brand-over { color: #0D3D4A; }
+.mobile-brand-cafe { color: #C85A2D; font-size: 13px; font-weight: 700; margin-left: 4px; letter-spacing: 1px; }
+
+/* ── Responsive breakpoints ─────────────────────────────────────── */
+@media (max-width: 1023px) {
+  /* Show mobile topbar, hide the sidebar by default */
+  .mobile-topbar    { display: flex; }
+  .sidebar-overlay  { display: block; }
+}
+
+@media (max-width: 767px) {
+  .app-main { overflow-x: hidden; }
+}
+
+/* ── Offline / Sync banners ─────────────────────────────────────── */
+.offline-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9000;
+  background: #b91c1c; color: #fff;
+  padding: 10px 16px; font-size: 13px; font-weight: 600;
+  text-align: center;
+  animation: slideDown 0.3s ease;
+}
+.sync-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9000;
+  background: #d97706; color: #fff;
+  padding: 8px 16px; font-size: 13px; font-weight: 600;
+  text-align: center; display: flex; align-items: center;
+  justify-content: center; gap: 12px;
+}
+.sync-banner button {
+  background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.5);
+  color: #fff; padding: 4px 12px; border-radius: 6px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.sync-banner button:hover { background: rgba(255,255,255,0.35); }
+@keyframes slideDown { from { transform: translateY(-100%) } to { transform: translateY(0) } }

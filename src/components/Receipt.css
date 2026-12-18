@@ -1,0 +1,208 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Receipt.css — Thermal-printer-first receipt styles
+   58mm paper = ~220px usable width at 96dpi
+   Also renders cleanly in browser print (A4) and mobile
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Base wrapper ───────────────────────────────────────────────── */
+.receipt-wrap {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #000;
+  background: #fff;
+  width: 220px;          /* 58mm at 96dpi */
+  margin: 0 auto;
+  padding: 8px 4px;
+  box-sizing: border-box;
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.receipt-header {
+  text-align: center;
+}
+.receipt-brand {
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+.receipt-tagline {
+  font-size: 10px;
+  color: #333;
+  margin-bottom: 4px;
+}
+.receipt-kot-label {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.receipt-kot-type {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* ── Dividers ───────────────────────────────────────────────────── */
+.receipt-divider {
+  margin: 5px 0;
+  border: none;
+  border-top: 1px solid #000;
+}
+.receipt-divider.dashed {
+  border-top-style: dashed;
+}
+.receipt-divider.solid {
+  border-top-style: solid;
+}
+.receipt-divider.bold {
+  border-top-width: 2px;
+}
+
+/* ── Meta rows (date, order#, customer) ─────────────────────────── */
+.receipt-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin: 1px 0;
+}
+.receipt-meta-wrap span:last-child {
+  text-align: right;
+  max-width: 60%;
+  word-break: break-word;
+  white-space: normal;
+}
+.receipt-mono {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+}
+
+/* ── Items table ────────────────────────────────────────────────── */
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin: 4px 0;
+}
+.receipt-table thead tr {
+  border-bottom: 1px dashed #000;
+}
+.receipt-table th {
+  font-weight: bold;
+  padding: 2px 1px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.receipt-table td {
+  padding: 3px 1px;
+  vertical-align: top;
+}
+.receipt-table tbody tr {
+  border-bottom: 1px dotted #ccc;
+}
+.receipt-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Column widths */
+.receipt-th-item,
+.receipt-td-item  { text-align: left; width: 54%; }
+.receipt-th-qty,
+.receipt-td-qty   { text-align: center; width: 10%; }
+.receipt-th-price,
+.receipt-td-price { text-align: right; width: 18%; }
+.receipt-th-total,
+.receipt-td-total { text-align: right; width: 18%; }
+
+/* ── KOT-specific: bigger item text for kitchen readability ─────── */
+.receipt-kot-table td { padding: 5px 1px; }
+.receipt-kot-item { font-size: 13px; font-weight: bold; }
+.receipt-kot-qty  { font-size: 15px; font-weight: bold; text-align: center; }
+
+/* ── Totals section ─────────────────────────────────────────────── */
+.receipt-totals {
+  font-size: 11px;
+  margin: 2px 0;
+}
+.receipt-total-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 0;
+}
+.receipt-grand-total {
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────── */
+.receipt-footer {
+  text-align: center;
+  font-size: 11px;
+  margin-top: 4px;
+  line-height: 1.8;
+}
+.receipt-footer-brand {
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+.receipt-kot-copy {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   PRINT MEDIA — overrides for actual paper output
+   58mm thermal: width 58mm, no margins, no headers/footers
+   ════════════════════════════════════════════════════════════════════ */
+@media print {
+  /* Hide everything except the receipt */
+  body > * { display: none !important; }
+  .receipt-wrap { display: block !important; }
+
+  @page {
+    size: 58mm auto;   /* thermal roll: fixed width, auto height */
+    margin: 0;
+  }
+
+  .receipt-wrap {
+    width: 100%;
+    margin: 0;
+    padding: 2mm;
+    font-size: 11px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Ensure no browser-added headers/footers */
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Page break prevention inside receipt */
+  .receipt-wrap,
+  .receipt-header,
+  .receipt-totals,
+  .receipt-footer {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   SCREEN preview — make it look like a real receipt slip
+   ════════════════════════════════════════════════════════════════════ */
+@media screen {
+  .receipt-wrap {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px 10px;
+    /* Slight paper texture feel */
+    background: #fefefe;
+  }
+}

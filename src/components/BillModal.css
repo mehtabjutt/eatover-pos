@@ -65,11 +65,7 @@
 .bill-modal-close:hover { background: #e5e5e5; }
 
 /* Receipt inside the modal — proper styling */
-.bill-modal-box .receipt-wrap {
-  margin: 0;
-  box-shadow: none !important;
-  border: none !important;
-  border-radius: 0 !important;
+.bill-modal-receipt {
   padding: 16px 18px 20px;
   background: #fff;
   font-family: 'Courier New', Courier, monospace;
@@ -77,6 +73,39 @@
   color: #000;
   line-height: 1.6;
 }
+
+/* Override Receipt.css screen styles inside modal */
+.bill-modal-receipt .receipt-wrap {
+  margin: 0;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0;
+  background: #fff;
+  font-size: 13px;
+}
+.bill-modal-receipt .receipt-brand { font-size: 17px; font-weight: bold; display: block; text-align: center; margin-bottom: 2px; }
+.bill-modal-receipt .receipt-tagline { font-size: 11px; display: block; text-align: center; color: #444; margin-bottom: 3px; }
+.bill-modal-receipt .receipt-kot-label { font-size: 12px; font-weight: bold; display: block; text-align: center; letter-spacing: 1px; margin-bottom: 3px; }
+.bill-modal-receipt .receipt-header { text-align: center; }
+.bill-modal-receipt .receipt-divider { display: block; border: none; border-top: 1px dashed #999; margin: 6px 0; }
+.bill-modal-receipt .receipt-divider.bold { border-top: 2px solid #333; }
+.bill-modal-receipt .receipt-meta-row { display: flex; justify-content: space-between; font-size: 12px; margin: 2px 0; }
+.bill-modal-receipt .receipt-table { width: 100%; border-collapse: collapse; margin: 4px 0; }
+.bill-modal-receipt .receipt-table thead tr { border-bottom: 1px dashed #999; }
+.bill-modal-receipt .receipt-table th { font-size: 10px; font-weight: bold; text-transform: uppercase; padding: 3px 2px; }
+.bill-modal-receipt .receipt-table td { font-size: 12px; padding: 4px 2px; border-bottom: 1px dotted #ddd; }
+.bill-modal-receipt .receipt-td-item { text-align: left; }
+.bill-modal-receipt .receipt-td-qty { text-align: center; }
+.bill-modal-receipt .receipt-td-price, .bill-modal-receipt .receipt-td-total { text-align: right; }
+.bill-modal-receipt .receipt-totals { font-size: 12px; margin: 3px 0; }
+.bill-modal-receipt .receipt-total-row { display: flex; justify-content: space-between; padding: 2px 0; }
+.bill-modal-receipt .receipt-grand-total { font-size: 15px; font-weight: bold; padding-top: 5px; border-top: 2px solid #333; margin-top: 4px; }
+.bill-modal-receipt .receipt-footer { text-align: center; font-size: 11px; margin-top: 8px; line-height: 2; color: #555; }
+.bill-modal-receipt .receipt-footer-brand { display: block; font-size: 13px; font-weight: bold; letter-spacing: 1px; margin-top: 4px; color: #000; }
+.bill-modal-receipt .receipt-kot-item { font-size: 14px; font-weight: bold; }
+.bill-modal-receipt .receipt-kot-qty { font-size: 16px; font-weight: bold; text-align: center; }
+.bill-modal-receipt .receipt-kot-copy { font-weight: bold; letter-spacing: 0.5px; }
 
 @media (max-width: 400px) {
   .bill-modal-box { max-width: 98vw; }

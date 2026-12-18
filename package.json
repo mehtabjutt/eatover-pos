@@ -8,7 +8,7 @@
   },
   "main": "electron/main.js",
   "scripts": {
-    "start": "serve -s build",
+    "start": "serve -s build -l ${PORT:-3000}",
     "react-start": "react-scripts start",
     "build": "react-scripts build",
     "electron": "electron .",

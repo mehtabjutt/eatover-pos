@@ -89,40 +89,58 @@ function addDeletedId(id) {
 
 // ─── Seed data (in-memory fallback menu) ──────────────────────────
 const seedCategories = [
-  { id: 1, name: 'Burgers' }, { id: 2, name: 'Shawarma' },
-  { id: 3, name: 'Wraps' },   { id: 4, name: 'Sandwiches' },
-  { id: 5, name: 'French Fries' }, { id: 6, name: 'Crispy Chicken' },
-  { id: 7, name: 'Cold Drinks' },  { id: 8, name: 'Deals' },
+  { id: 1, name: 'Burgers' },
+  { id: 2, name: 'Shawarma' },
+  { id: 3, name: 'Wraps' },
+  { id: 4, name: 'Sandwiches' },
+  { id: 5, name: 'French Fries' },
+  { id: 6, name: 'Crispy Chicken' },
+  { id: 7, name: 'Cold Drinks' },
+  { id: 8, name: 'Deals' },
 ];
+
 const seedItems = [
-  { id: 1, name: 'Zinger Burger',         price: 280, category_id: 1, available: 1, emoji: '🍔' },
-  { id: 2, name: 'Special Zinger Burger', price: 380, category_id: 1, available: 1, emoji: '🍔' },
-  { id: 3, name: 'Patty Burger',          price: 230, category_id: 1, available: 1, emoji: '🍔' },
-  { id: 4, name: 'Double Patty Burger',   price: 399, category_id: 1, available: 1, emoji: '🍔' },
-  { id: 5, name: 'Mighty Burger',         price: 480, category_id: 1, available: 1, emoji: '🍔' },
-  { id: 6, name: 'Chicken Shawarma',      price: 150, category_id: 2, available: 1, emoji: '🌯' },
-  { id: 7, name: 'Zinger Shawarma',       price: 220, category_id: 2, available: 1, emoji: '🌯' },
-  { id: 8, name: 'Zinger Paratha Roll',   price: 280, category_id: 2, available: 1, emoji: '🫔' },
-  { id: 9, name: 'Zinger Wrap',           price: 330, category_id: 3, available: 1, emoji: '🌮' },
-  { id: 10, name: 'Double Wrap',          price: 550, category_id: 3, available: 1, emoji: '🌮' },
-  { id: 11, name: 'Nuggets Wrap',         price: 350, category_id: 3, available: 1, emoji: '🌮' },
-  { id: 12, name: 'EAT OVER Special Wrap', price: 380, category_id: 3, available: 1, emoji: '🌮' },
-  { id: 13, name: 'Tikka Sandwich',       price: 180, category_id: 4, available: 1, emoji: '🥪' },
-  { id: 14, name: 'Zinger Sandwich',      price: 280, category_id: 4, available: 1, emoji: '🥪' },
-  { id: 15, name: 'Club Sandwich',        price: 330, category_id: 4, available: 1, emoji: '🥪' },
+  // ── Burgers ──────────────────────────────────────────────
+  { id: 1,  name: 'Zinger Burger',              price: 280, category_id: 1, available: 1, emoji: '🍔' },
+  { id: 2,  name: 'Special Zinger Burger',      price: 380, category_id: 1, available: 1, emoji: '🍔' },
+  { id: 3,  name: 'Patty Burger',               price: 230, category_id: 1, available: 1, emoji: '🍔' },
+  { id: 4,  name: 'Double Patty Burger',        price: 399, category_id: 1, available: 1, emoji: '🍔' },
+  { id: 5,  name: 'Mighty Burger',              price: 480, category_id: 1, available: 1, emoji: '🍔' },
+
+  // ── Shawarma ─────────────────────────────────────────────
+  { id: 6,  name: 'Chicken Shawarma',           price: 150, category_id: 2, available: 1, emoji: '🌯' },
+  { id: 7,  name: 'Zinger Shawarma',            price: 220, category_id: 2, available: 1, emoji: '🌯' },
+  { id: 8,  name: 'Zinger Paratha Roll',        price: 280, category_id: 2, available: 1, emoji: '🫔' },
+
+  // ── Wraps ─────────────────────────────────────────────────
+  { id: 9,  name: 'Zinger Wrap',                price: 330, category_id: 3, available: 1, emoji: '🌮' },
+  { id: 10, name: 'Double Wrap',                price: 550, category_id: 3, available: 1, emoji: '🌮' },
+  { id: 11, name: 'Nuggets Wrap',               price: 350, category_id: 3, available: 1, emoji: '🌮' },
+  { id: 12, name: 'EatOver Special Wrap',       price: 380, category_id: 3, available: 1, emoji: '🌮' },
+
+  // ── Sandwiches ────────────────────────────────────────────
+  { id: 13, name: 'Tikka Sandwich',             price: 180, category_id: 4, available: 1, emoji: '🥪' },
+  { id: 14, name: 'Zinger Sandwich',            price: 280, category_id: 4, available: 1, emoji: '🥪' },
+  { id: 15, name: 'Club Sandwich',              price: 330, category_id: 4, available: 1, emoji: '🥪' },
+
+  // ── French Fries ──────────────────────────────────────────
   { id: 16, name: 'Plain / Masala / Ketchup Fries', price: 150, category_id: 5, available: 1, emoji: '🍟' },
   { id: 17, name: 'Peri-Peri / Barbeque Fries',     price: 250, category_id: 5, available: 1, emoji: '🍟' },
   { id: 18, name: 'Chicken Zinger Loaded Fries',    price: 350, category_id: 5, available: 1, emoji: '🍟' },
-  { id: 19, name: 'Crispy Chicken Wings 5-Pcs',   price: 230, category_id: 6, available: 1, emoji: '🍗' },
-  { id: 20, name: 'Crispy Chicken Wings 10-Pcs',  price: 460, category_id: 6, available: 1, emoji: '🍗' },
-  { id: 21, name: 'Crispy Chicken Nuggets 5-Pcs', price: 200, category_id: 6, available: 1, emoji: '🍗' },
-  { id: 22, name: 'Crispy Chicken Nuggets 10-Pcs', price: 400, category_id: 6, available: 1, emoji: '🍗' },
-  { id: 23, name: 'Crispy Chicken Leg',           price: 160, category_id: 6, available: 1, emoji: '🍗' },
-  { id: 24, name: 'Lemonade',          price: 99,  category_id: 7, available: 1, emoji: '🍋' },
-  { id: 25, name: 'Mint Margarita',    price: 149, category_id: 7, available: 1, emoji: '🍵' },
-  { id: 26, name: 'Blue Berry',        price: 120, category_id: 7, available: 1, emoji: '🫐' },
-  { id: 27, name: 'Strawberry Mojito', price: 120, category_id: 7, available: 1, emoji: '🍓' },
-  { id: 28, name: 'Blue Lagoon',       price: 120, category_id: 7, available: 1, emoji: '💙' },
+
+  // ── Crispy Chicken ────────────────────────────────────────
+  { id: 19, name: 'Crispy Chicken Wings 5-Pcs',     price: 230, category_id: 6, available: 1, emoji: '🍗' },
+  { id: 20, name: 'Crispy Chicken Wings 10-Pcs',    price: 460, category_id: 6, available: 1, emoji: '🍗' },
+  { id: 21, name: 'Crispy Chicken Nuggets 5-Pcs',   price: 200, category_id: 6, available: 1, emoji: '🍗' },
+  { id: 22, name: 'Crispy Chicken Nuggets 10-Pcs',  price: 400, category_id: 6, available: 1, emoji: '🍗' },
+  { id: 23, name: 'Crispy Chicken Leg (Per Piece)',  price: 160, category_id: 6, available: 1, emoji: '🍗' },
+
+  // ── Cold Drinks ───────────────────────────────────────────
+  { id: 24, name: 'Lemonade',                   price: 99,  category_id: 7, available: 1, emoji: '🍋' },
+  { id: 25, name: 'Mint Margarita',             price: 149, category_id: 7, available: 1, emoji: '🍵' },
+  { id: 26, name: 'Blue Berry',                 price: 120, category_id: 7, available: 1, emoji: '🫐' },
+  { id: 27, name: 'Strawberry Mojito',          price: 120, category_id: 7, available: 1, emoji: '🍓' },
+  { id: 28, name: 'Blue Lagoon',                price: 120, category_id: 7, available: 1, emoji: '💙' },
 ];
 const store = {
   categories: seedCategories.map(c => ({ ...c, created_at: new Date().toISOString() })),

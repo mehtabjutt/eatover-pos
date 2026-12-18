@@ -1,4 +1,4 @@
-// ─── EatOver Cafe POS – API layer ────────────────────────────────
+﻿// ─── EatOver Cafe POS – API layer ────────────────────────────────
 // window.api  → Electron IPC bridge (highest priority, used in desktop app)
 // liveApi     → Java Spring backend via CRA proxy (browser/mobile)
 // mockApi     → in-memory fallback when backend unreachable
@@ -483,17 +483,16 @@ let api;
 if (typeof window !== 'undefined' && window.api) {
   api = window.api;
 } else {
-  // Try to reach the backend; fall back to mock if it fails
-  api = liveApi;
-  // Probe once; swap to mock on first failure
-  liveApi.getCategories().catch(() => {
-    console.warn('[EAT OVER POS] Java backend unreachable – switching to in-memory mock');
-    api = mockApi;
-  });
+  // Railway / browser: start with mockApi so menu loads instantly
+  // If Java backend is reachable, upgrade to liveApi
+  api = mockApi;
+  liveApi.getCategories()
+    .then(cats => { if (cats && cats.length > 0) { console.info('[POS] Live backend found'); api = liveApi; } })
+    .catch(() => { console.info('[POS] Using built-in menu'); });
 }
-
 export default api;
 // Export mock for components that need to swap at runtime
 export { mockApi };
 // Export offline utilities for the sync banner
 export { getPendingCount, syncPendingOrders };
+

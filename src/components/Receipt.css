@@ -159,12 +159,22 @@
    58mm thermal: width 58mm, no margins, no headers/footers
    ════════════════════════════════════════════════════════════════════ */
 @media print {
-  /* Hide everything except the receipt */
-  body > * { display: none !important; }
-  .receipt-wrap { display: block !important; }
+  /* Hide the entire app UI */
+  body > #root { display: none !important; }
+
+  /* Show only the receipt portal overlay */
+  body > .receipt-print-portal { display: block !important; }
+
+  .receipt-print-portal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    background: #fff;
+    z-index: 99999;
+  }
 
   @page {
-    size: 58mm auto;   /* thermal roll: fixed width, auto height */
+    size: 58mm auto;
     margin: 0;
   }
 
@@ -173,17 +183,18 @@
     margin: 0;
     padding: 2mm;
     font-size: 11px;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  /* Ensure no browser-added headers/footers */
   html, body {
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  /* Page break prevention inside receipt */
   .receipt-wrap,
   .receipt-header,
   .receipt-totals,

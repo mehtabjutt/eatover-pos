@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useReactToPrint } from 'react-to-print';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import api from '../api';
 import { usePrint } from '../hooks/usePrint';
 import KOTReceipt from '../components/KOTReceipt';
 import BillReceipt from '../components/BillReceipt';
+import ReceiptPortal from '../components/ReceiptPortal';
 import './Delivery.css';
 
 const CAT_ICONS = {
@@ -76,6 +77,7 @@ export default function Delivery({ showToast }) {
   const [customer, setCustomer]       = useState(empty);
   const [looking, setLooking]         = useState(false);
   const [lastOrder, setLastOrder]     = useState(null);
+  const [printType, setPrintType]     = useState(null);
   const kotRef  = useRef(null);
   const billRef = useRef(null);
 
@@ -124,8 +126,7 @@ export default function Delivery({ showToast }) {
   const deliveryCharges = parseFloat(customer.delivery_charges) || 0;
   const total           = subtotal + deliveryCharges;
 
-  const printKOT  = usePrint(kotRef);
-  const printBill = usePrint(billRef);
+  const triggerPrint = usePrint();
 
   const handleGenerate = useCallback(async (type) => {
     if (cart.length === 0)               { showToast('Add items to cart first', 'error'); return; }
@@ -141,10 +142,11 @@ export default function Delivery({ showToast }) {
     const result = await api.createOrder(orderData);
     if (!result.success) { showToast('Failed to save order', 'error'); return; }
     setLastOrder({ ...orderData, order_number: result.order_number });
-    setTimeout(() => { type === 'kot' ? printKOT() : printBill(); }, 150);
+    setPrintType(type);
+    setTimeout(() => { triggerPrint(); }, 250);
     showToast(type === 'kot' ? '🖨️ KOT sent to printer' : '🧾 Delivery bill generated!');
     if (type === 'bill') { setCart([]); setCustomer(empty); }
-  }, [cart, customer, deliveryCharges, subtotal, total, printKOT, printBill, showToast]);
+  }, [cart, customer, deliveryCharges, subtotal, total, triggerPrint, showToast]);
 
   const cartCount = (id) => cart.find(c => c.id === id)?.quantity || 0;
 
@@ -362,13 +364,15 @@ export default function Delivery({ showToast }) {
         </div>
       </div>
 
-      {/* Hidden print areas */}
-      <div style={{ position: 'absolute', left: '-9999px', top: 0 }}>
-        <div ref={kotRef}>{lastOrder && <KOTReceipt  order={lastOrder} orderNumber={lastOrder.order_number} />}</div>
-      </div>
-      <div style={{ position: 'absolute', left: '-9999px', top: 0 }}>
-        <div ref={billRef}>{lastOrder && <BillReceipt order={lastOrder} orderNumber={lastOrder.order_number} />}</div>
-      </div>
+      {/* Receipt portal */}
+      {lastOrder && (
+        <ReceiptPortal>
+          {printType === 'kot'
+            ? <KOTReceipt  order={lastOrder} orderNumber={lastOrder.order_number} />
+            : <BillReceipt order={lastOrder} orderNumber={lastOrder.order_number} />
+          }
+        </ReceiptPortal>
+      )}
     </div>
   );
 }
